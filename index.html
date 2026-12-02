@@ -3761,6 +3761,110 @@ const DATOS_APP={valdes:{archivo:"datos/valdes.csv",nombre:"valdes.csv"},"vla-ju
     const p=parseCSV(t);D={nombre:d.nombre,file:k,cols:p.cols,data:p.data};confirmTypes();
   }).catch(()=>{alert("No pude traer los datos. ¿Hay internet?");portal()});
 })();
+
+/* =========================================================================
+   REGISTRO: lo que se hace en Explorando datos cae en la misma planilla
+   que el resto de la app (buzón del Drive). Usa la misma sesión
+   (pps.sesion.v1): si ya entraron con su nombre en la app, no se pide de nuevo.
+   Cada cosa se guarda primero en esta máquina y se manda; si no hay
+   internet queda pendiente y se reintenta al abrir la página, al volver
+   la conexión y cada minuto.
+   ========================================================================= */
+(function(){
+  const URL_BUZON='https://script.google.com/macros/s/AKfycbzLxvvU5Nw5Zx1yKyeb9z7WB1b2AQD8x7FcPpFznLSr3K8kImnVx4dNrX1Z0WntVigUjg/exec';
+  const K_SES='pps.sesion.v1', K_DAT='pps.datos.v1';
+  const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+  const LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+  const hoy=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+  const plano=s=>String(s==null?'':s).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+  let SES=LSg(K_SES,null);
+  if(SES&&SES.fecha!==hoy()){SES={...SES,fecha:hoy()};LSs(K_SES,SES)}
+  const T0=Date.now();
+
+  function mandar(t){
+    return fetch(URL_BUZON,{method:'POST',mode:'no-cors',cache:'no-store',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(t)})
+      .then(()=>{const a=LSg(K_DAT,[]);const x=a.find(y=>y.id===t.id);if(x&&!x.enviada){x.enviada=true;LSs(K_DAT,a)}})
+      .catch(()=>{});
+  }
+  function pendientes(){LSg(K_DAT,[]).filter(t=>!t.enviada).forEach(mandar)}
+
+  /* seccion: de qué parte viene · concepto: qué hizo · detalle: el texto completo · ok/pistas */
+  function registrar(seccion,concepto,detalle,ok){
+    if(!SES){avisoNombre();return}
+    const seg=Math.max(1,Math.round((Date.now()-T0)/1000)), bien=ok!==false;
+    const t={id:'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+      alumno:SES.nombre, anio:SES.anio||'4to', fecha:SES.fecha, ts:new Date().toISOString(),
+      sala:'explorando', salaNom:'Explorando datos · '+seccion, modo:'practica',
+      total:1, resueltos:bien?1:0, sinAyuda:bien?1:0, pistas:0, salteadas:0, seg,
+      ejs:[{c:concepto, t:'explorando', q:String(detalle||'').slice(0,3000), i:1, ok:bien, ok1:bien, p:0, s:false, sg:seg}]};
+    const a=LSg(K_DAT,[]);a.push(t);LSs(K_DAT,a);
+    mandar(t);
+  }
+  window.registrarExplorando=registrar;
+
+  /* ---- quién soy: barra arriba si no hay sesión ---- */
+  const st=document.createElement('style');
+  st.textContent=`.quien{max-width:700px;margin:0 auto 6px;padding:0 16px;font-size:.85rem;color:var(--muted);text-align:center}
+    .quien form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+    .quien input,.quien select{width:auto;flex:1;min-width:140px;padding:8px 10px;font-size:.95rem}
+    .quien button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-family:inherit;cursor:pointer}
+    .quien a{color:var(--accent);cursor:pointer}`;
+  document.head.appendChild(st);
+  const caja=document.createElement('div');caja.className='quien noprint';
+  document.querySelector('header').after(caja);
+  function pintar(){
+    if(SES){caja.innerHTML=`Estás como <b>${plano(SES.nombre).replace(/</g,'&lt;')}</b> (${SES.anio||''}) · lo que hagas queda registrado. <a onclick="cambiarQuien()">No soy yo</a>`;return}
+    caja.innerHTML=`<form onsubmit="return guardarQuien(event)"><b>¿Quién sos?</b>
+      <input type="text" id="q_nom" placeholder="Nombre y apellido" autocomplete="off" required>
+      <select id="q_anio"><option>4to</option><option>3ro</option><option>2do</option><option>1ro</option></select>
+      <button>Listo</button></form>`;
+  }
+  function avisoNombre(){const i=document.getElementById('q_nom');if(i){i.focus();caja.scrollIntoView({behavior:'smooth',block:'center'})}}
+  window.guardarQuien=e=>{e.preventDefault();const n=plano(document.getElementById('q_nom').value);if(!n)return false;
+    SES={nombre:n,anio:document.getElementById('q_anio').value,fecha:hoy()};LSs(K_SES,SES);pintar();
+    registrar('entrada','Entró a Explorando datos','');return false};
+  window.cambiarQuien=()=>{SES=null;try{localStorage.removeItem(K_SES)}catch(e){}pintar()};
+  pintar();
+
+  /* ---- enganches: se envuelven las funciones de la app ---- */
+  const env=(nombre,fn)=>{const o=window[nombre];if(typeof o!=='function')return;window[nombre]=fn(o)};
+
+  env('confirmTypes',o=>function(){ if(D) registrar('datos','Abrió los datos: '+D.nombre, D.cols?('Columnas: '+D.cols.map(c=>c.k).join(', ')+' · '+(D.data||[]).length+' filas'):''); return o.apply(this,arguments)});
+  env('startBuild',o=>function(){ PRACTICE=null; const r=o.apply(this,arguments); registrar('proyecto','Pregunta del proyecto','Pregunta: '+(PROY.bigQ||'')+' · Grupo: '+(PROY.grupo||'')+' · Datos: '+(D&&D.nombre||'')); return r});
+  env('stepRun',o=>function(){ const r=o.apply(this,arguments);
+    if(!PRACTICE) registrar('consultas','Corrió una consulta'+(B.q?': '+B.q:''),
+      'Pregunta: '+(B.q||'')+'\nConsulta: '+plano(B.recipe)+'\nResultado: '+plano(B.summary)+'\nPython:\n'+(B.pycode||''));
+    return r});
+  env('saveEntry',o=>function(){ const enc=val('enc'),sig=val('sig'); const r=o.apply(this,arguments);
+    registrar('ficha','Agregó a la ficha: '+(B.q||'consulta'),
+      'Pregunta: '+(B.q||'')+'\nConsulta: '+plano(B.recipe)+'\nResultado: '+plano(B.summary)+'\nEncontré: '+enc+'\nSignifica: '+sig+'\nPregunta del proyecto: '+(PROY.bigQ||'')+' · Grupo: '+(PROY.grupo||'')+' · Consultas en la ficha: '+FICHA.length);
+    return r});
+  env('showVerdict',o=>function(ok,ch){ const r=o.apply(this,arguments);
+    registrar('práctica',(ok?'Resolvió':'Intentó')+' el ejercicio '+(PRACTICE.idx+1)+': '+plano(ch.title||ch.question||''),
+      'Pregunta: '+plano(ch.question||'')+'\nSu consulta: '+plano(B.recipe)+'\nSu resultado: '+plano(B.summary),ok);
+    return r});
+  env('quizDone',o=>function(){ const r=o.apply(this,arguments);
+    registrar('preguntas',plano(QUIZ.title)+': '+QUIZ.score+' de '+QUIZ.items.length,'',QUIZ.score*2>=QUIZ.items.length); return r});
+  env('flowDone',o=>function(){ const r=o.apply(this,arguments);
+    registrar('diagramas',plano(FLOW.title)+': '+FLOW.score+' de '+FLOW.items.length,'',FLOW.score*2>=FLOW.items.length); return r});
+  /* reflexiones: se manda lo que escribieron al pedir la pista o al pasar de pregunta */
+  let reflMandada={};
+  const mandarRefl=()=>{const ta=document.getElementById('refl_t');if(!ta||!REFL)return;const v=ta.value.trim(),k=REFL.i+'|'+v;
+    if(!v||reflMandada[k])return;reflMandada[k]=1;registrar('para pensar','Respondió: '+plano(REFL.items[REFL.i].q).slice(0,90),v)};
+  env('reflPista',o=>function(){mandarRefl();return o.apply(this,arguments)});
+  env('reflRender',o=>function(){ if(REFL&&REFL.i>0){const ta=document.getElementById('refl_t');if(ta&&ta.value.trim()){const v=ta.value.trim(),k=(REFL.i-1)+'|'+v;
+      if(!reflMandada[k]){reflMandada[k]=1;registrar('para pensar','Respondió: '+plano(REFL.items[REFL.i-1].q).slice(0,90),v)}}}
+    return o.apply(this,arguments)});
+  /* misiones de la placa: cada una resuelta, con el código */
+  env('roboCheck',o=>async function(){ const antes=RDONE.length, i=RM, cod=(document.getElementById('ed')||{}).value||'';
+    const r=await o.apply(this,arguments);
+    if(RDONE.length>antes) registrar('misiones','Misión '+(i+1)+': '+plano(MIS[i].t),cod);
+    return r});
+
+  pendientes();
+  window.addEventListener('online',pendientes);
+  setInterval(pendientes,60000);
+})();
 </script>
 </body>
 </html>
