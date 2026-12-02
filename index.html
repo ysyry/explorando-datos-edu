@@ -5,32 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Explorando datos · Tecnologías para el territorio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@500;600;700;800&family=Noto+Color+Emoji&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Noto+Color+Emoji&display=swap">
 <style>
   :root{--bg:#F3F1F7;--card:#FCFBFE;--card2:#F1EEF7;--txt:#3B3350;--muted:#5F5779;--faint:#857D9E;--tinta:#161226;
     --accent:#5B3FA8;--good:#1F8A55;--bad:#C8352E;--warn:#B7791F;--b1:#7B5CC9;--b2:#B5467F;
     --inset:#F7F5FB;--line:#DAD4E6;--line2:#C9C1DA;--f-titulo:"Bricolage Grotesque",Georgia,serif;color-scheme:light}
-  html{font-size:17px}
+  html{font-size:20px}
+  code,pre,.recipe,.chip,details.pyc pre{font-family:"DM Mono",ui-monospace,Menlo,monospace!important}
   *{box-sizing:border-box}
   body{margin:0;font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,sans-serif,"Noto Color Emoji";
     background:radial-gradient(900px 500px at 10% -10%,rgba(123,92,201,.10),transparent 60%),radial-gradient(800px 500px at 110% 10%,rgba(181,70,127,.07),transparent 60%),var(--bg);color:var(--txt);min-height:100vh}
-  header{padding:16px;text-align:center;position:relative}
-  header h1{margin:0;font-family:var(--f-titulo);font-size:1.6rem;color:var(--tinta);letter-spacing:-.01em}
-  .volver{position:absolute;left:12px;top:16px;color:var(--accent);font-weight:700;font-size:.85rem;text-decoration:none}
+  header{padding:28px 16px 18px;text-align:center;position:relative}
+  header h1{margin:0;font-family:var(--f-titulo);font-weight:800;font-size:clamp(2rem,5vw,3.2rem);line-height:1;color:var(--tinta);letter-spacing:-.01em}
+  .volver{position:absolute;left:16px;top:18px;color:var(--accent);font-weight:700;font-size:.8rem;text-decoration:none}
   .volver:hover{text-decoration:underline}
   @media(max-width:600px){header{padding-top:40px}.volver{top:12px}}
   h2{font-family:var(--f-titulo)}
-  header p{margin:3px 0 0;color:var(--muted);font-size:.85rem}
-  .fichaBtn{position:absolute;right:12px;top:14px;background:var(--card2);color:var(--txt);border:1px solid var(--line2);
+  header p{margin:8px 0 0;color:var(--muted);font-size:1rem}
+  .fichaBtn{position:absolute;right:16px;top:16px;background:var(--card2);color:var(--txt);border:1px solid var(--line2);
     border-radius:99px;padding:7px 13px;font-size:.82rem;cursor:pointer}
-  .wrap{max-width:700px;margin:0 auto;padding:8px 16px 50px}
-  .card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(40,30,80,.08);margin-bottom:16px}
-  h2{margin:.2em 0 .5em;font-size:1.2rem}h3{font-size:1rem}
+  .wrap{max-width:1040px;margin:0 auto;padding:8px 16px 50px}
+  .card{background:var(--card);border-radius:20px;padding:clamp(20px,3vw,36px);border:1px solid var(--line);box-shadow:0 8px 30px rgba(40,30,80,.08);margin-bottom:16px}
+  h2{margin:.2em 0 .5em;font-size:1.7rem;font-weight:600;color:var(--tinta);line-height:1.1}h3{font-size:1.15rem}
   .muted{color:var(--muted)}
   label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 5px;font-weight:600}
   input[type=text],select{width:100%;background:var(--inset);color:var(--txt);border:1px solid var(--line2);border-radius:10px;
     padding:11px;font-size:1rem;font-family:inherit}
-  .step-label{font-size:.8rem;color:var(--warn);margin:6px 0 8px;font-weight:700;letter-spacing:.3px}
+  .step-label{font-size:.9rem;color:var(--warn);margin:6px 0 8px;font-weight:700;letter-spacing:.3px}
   .opts{display:grid;gap:10px}
   button.opt{background:var(--card2);color:var(--txt);border:2px solid transparent;border-radius:12px;padding:13px;
     font-size:1rem;text-align:left;cursor:pointer;transition:.15s;font-family:inherit}
@@ -56,6 +57,7 @@
   .barrow{display:flex;align-items:center;gap:8px;font-size:.82rem}
   .barrow .lab{width:34%;text-align:right;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .barrow .bo{flex:1;background:var(--line);border-radius:6px;overflow:hidden}
+  .barrow .bo,.barrow .bi{display:block}
   .barrow .bi{height:18px;background:linear-gradient(90deg,var(--accent),var(--b1));border-radius:6px}
   .barrow .vv{width:60px;font-weight:700;color:var(--accent);text-align:right}
   .pill{display:inline-block;background:var(--card2);border-radius:99px;padding:3px 10px;font-size:.76rem;margin:2px}
@@ -63,7 +65,10 @@
   .fentry{background:var(--card2);border-radius:12px;padding:14px;margin-bottom:10px}
   .fentry .q{font-weight:700}.fentry .r{font-size:.82rem;color:var(--accent);font-family:ui-monospace,monospace;margin:6px 0}
   .crumbs{font-size:.78rem;color:var(--muted);margin-bottom:8px}
-  .typerow{display:flex;align-items:center;gap:10px;margin-bottom:8px}.typerow .cn{flex:1;font-weight:600}
+  .typerow{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,16em);align-items:center;gap:6px 14px;margin-bottom:10px}.typerow .cn{font-weight:700;color:var(--tinta);font-family:"DM Mono",monospace}
+  .typerow .ej{font-size:.8rem;color:var(--muted)}
+  @media(max-width:700px){.typerow{grid-template-columns:1fr}}
+  .colsel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.colsel label{display:inline-flex;gap:6px;align-items:center;margin:0;background:var(--card2);border:1px solid var(--line2);border-radius:99px;padding:6px 12px;color:var(--txt);font-family:"DM Mono",monospace;cursor:pointer}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
   .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(91,63,168,.13);border:1px solid var(--accent);
     border-radius:99px;padding:5px 11px;font-size:.82rem;font-family:ui-monospace,monospace}
@@ -96,7 +101,7 @@
 <header>
   <a class="volver" href="https://ysyry.github.io/tecnologias-territoriales/">← Volver a la app</a>
   <h1>Explorando datos</h1>
-  <p>VLA en datos · armá tu consulta paso a paso y construí tu ficha</p>
+  <p>Datos del territorio · armá tu consulta paso a paso y construí tu ficha</p>
   <button class="fichaBtn" id="fichaBtn" onclick="goFicha()" style="display:none"></button>
 </header>
 <div class="wrap" id="app"></div>
@@ -113,7 +118,9 @@ const app=document.getElementById("app"),fichaBtn=document.getElementById("ficha
 const KEY="vla_constructor_v1";
 
 const VERBS={
- ver:["Ver las filas","mostrar la tabla que quedó tras filtrar"],
+ ver:["Ver las filas","mostrar la tabla que quedó tras filtrar, con las columnas que elijas"],
+ lista:["Lista sin repetir","qué valores distintos tiene una columna"],
+ top:["La que más aparece","cuál se repite más en una columna"],
  sumar:["Contar / Sumar / Promediar","calcular un número de una columna"],
  ordenar:["Ordenar","la que más / la que menos"],
  agrupar:["Agrupar","juntar por categoría y resumir"],
@@ -151,13 +158,18 @@ function parseCSV(text){
   return {cols,data};
 }
 function genSugs(cols){
-  const n=cols.filter(c=>c.t==="num"),c=cols.filter(c=>c.t==="cat"),s=[];
-  if(n.length)s.push([`¿Cuál es el/la de mayor ${n[0].k}?`,"ordenar"]);
-  if(n.length)s.push([`¿Cuánto suman los ${n[0].k}?`,"sumar"]);
-  if(c.length)s.push([`¿Cuántas filas hay de cada ${c[0].k}?`,"agrupar"]);
-  if(c.length&&n.length)s.push([`Promedio de ${n[0].k} por cada ${c[0].k}`,"agrupar"]);
-  if(n.length)s.push([`Graficar ${n[0].k}`,"graficar"]);
-  return s;
+  // las columnas tipo código (id, año, mes) no se suman ni se promedian
+  const esCod=c=>/(^id$|_id$|^id_|^cod|anio|año|^year|^mes$|^month)/i.test(c.k);
+  const card=c=>new Set(D.data.map(r=>r[c.k])).size;
+  const n=cols.filter(c=>c.t==="num"&&!esCod(c)),
+        c=cols.filter(x=>x.t==="cat"&&!esCod(x)&&card(x)>1&&card(x)<D.data.length*0.5),s=[];
+  if(c[0])s.push([`¿Qué ${c[0].k} hay? (la lista, sin repetir)`,"lista"]);
+  if(c[0])s.push([`¿Cuál es la ${c[0].k} que más aparece?`,"top"]);
+  if(c[1])s.push([`¿Cuántas filas hay de cada ${c[1].k}?`,"agrupar"]);
+  if(n[0])s.push([`¿Cuál es el/la de mayor ${n[0].k}?`,"ordenar"]);
+  if(n[0]&&c[0])s.push([`Promedio de ${n[0].k} por cada ${c[0].k}`,"agrupar"]);
+  const c3=c.slice(2).find(x=>card(x)>2);if(c3)s.push([`¿Qué ${c3.k} aparece más?`,"top"]);
+  return s.slice(0,5);
 }
 
 /* ===================== HOME / CARGA ===================== */
@@ -205,7 +217,10 @@ function confirmTypes(){
   fichaBtn.style.display="none";
   app.innerHTML=`<div class="card">
     <div class="crumbs">${D.nombre} · ${D.data.length} filas</div>
-    <h2>¿Está bien el tipo de cada columna?</h2>
+    <h2>Primero, mirá la tabla</h2>
+    <p class="muted">Cada fila es un registro y cada columna, un dato de ese registro. Estas son las primeras ${Math.min(8,D.data.length)} de ${D.data.length} filas:</p>
+    <div class="scrollx"><table><tr>${D.cols.map(c=>`<th>${c.k}</th>`).join("")}</tr>${D.data.slice(0,8).map(r=>`<tr>${D.cols.map(c=>`<td>${String(r[c.k])}</td>`).join("")}</tr>`).join("")}</table></div>
+    <h2 style="margin-top:1.2em">¿Está bien el tipo de cada columna?</h2>
     <p class="muted">Texto = categoría (C) · Número = cuantitativa (Q).</p>
     <div class="hint">Ojo: a veces una columna de <b>números no es cuantitativa</b> (un código, un ID, a veces el año). Si no tiene sentido promediarla, ponela como <b>texto</b>.</div>
     <div style="margin-top:14px">${D.cols.map((c,i)=>`<div class="typerow">
@@ -213,6 +228,7 @@ function confirmTypes(){
       <select onchange="D.cols[${i}].t=this.value">
         <option value="cat" ${c.t==="cat"?"selected":""}>texto (categoría)</option>
         <option value="num" ${c.t==="num"?"selected":""}>número (cuantitativa)</option></select>
+      <span class="ej">ej.: ${colSample(c)}</span>
     </div>`).join("")}</div>
     <button class="btn" onclick="afterTypes()">Confirmar →</button>
     <button class="btn ghost" onclick="home()">← Cargar otro</button>
@@ -341,7 +357,11 @@ const recipeFilter=f=>`filtrar( ${f.col} ${RSYM[f.op]} ${f.t==="num"?f.val:'"'+f
 function setVerb(k){B.verb=k;renderBuild();}
 function opForm(v){
   const numC=D.cols.filter(c=>c.t==="num"),catC=D.cols.filter(c=>c.t==="cat");
-  if(v==="ver")return `<div class="hint">Vas a ver las filas que quedaron después de los filtros. Sin cálculo.</div>`;
+  if(v==="ver")return `<label>¿Qué columnas querés ver? (si no marcás ninguna, se ven todas)</label>
+    <div class="colsel">${D.cols.map((c,i)=>`<label><input type="checkbox" id="vc_${i}"> ${c.k}</label>`).join("")}</div>`;
+  if(v==="lista")return `<label>¿De qué columna?</label><select id="lcol">${D.cols.map(c=>`<option>${c.k}</option>`).join("")}</select>`;
+  if(v==="top")return `<label>¿En qué columna?</label><select id="tcol">${D.cols.filter(c=>c.t==="cat").map(c=>`<option>${c.k}</option>`).join("")}</select>
+    <label>Mostrar las primeras</label><select id="ttop">${[1,3,5,10].map(n=>`<option ${n===5?"selected":""}>${n}</option>`).join("")}</select>`;
   if(v==="sumar")return `<label>¿Qué cálculo?</label>
     <select id="agg"><option value="contar">Contar filas (cuántas hay)</option><option value="suma">Sumar una columna</option><option value="prom">Promediar una columna</option></select>
     <span id="aggcol"></span>`;
@@ -390,7 +410,19 @@ function compute(){
   let headers=D.cols.map(c=>c.k),outRows=null,chart=null,summary="",answer=null,pyLast="resultado = d";
   try{
   const v=B.verb;
-  if(v==="ver"){outRows=rows;summary=`${rows.length} filas quedaron tras los filtros.`;answer={kind:"rows",v:rows.length};pyLast="resultado = d";}
+  if(v==="ver"){const sel=D.cols.filter((c,i)=>{const e=document.getElementById("vc_"+i);return e&&e.checked}).map(c=>c.k);
+    if(sel.length&&sel.length<D.cols.length){headers=sel;outRows=rows.map(r=>sel.map(k=>r[k]));recipe.push(`columnas( ${sel.join(", ")} )`);pyLast=`resultado = d[[${sel.map(k=>'"'+k+'"').join(", ")}]]`;}
+    else{outRows=rows;pyLast="resultado = d";}
+    summary=`${rows.length} filas quedaron tras los filtros.`;answer={kind:"rows",v:rows.length};}
+  else if(v==="lista"){const col=val("lcol"),cnt={};rows.forEach(r=>{cnt[r[col]]=(cnt[r[col]]||0)+1});
+    const vals=Object.keys(cnt).sort((a,b)=>String(a).localeCompare(String(b),"es",{numeric:true}));
+    recipe.push(`sin_repetir( ${col} )`);headers=[col];outRows=vals.map(x=>[x]);
+    summary=`Hay ${vals.length} valores distintos de ${col}.`;answer={kind:"num",v:vals.length};pyLast=`resultado = d["${col}"].unique()`;}
+  else if(v==="top"){const col=val("tcol"),top=+val("ttop"),cnt={};rows.forEach(r=>{cnt[r[col]]=(cnt[r[col]]||0)+1});
+    const pairs=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,top);
+    recipe.push(`la_que_mas( ${col} )`,`primeras( ${top} )`);headers=[col,"cantidad"];outRows=pairs;chart=pairs;
+    summary=pairs.length?`${pairs[0][0]} es la que más aparece (${fmt(pairs[0][1])} filas).`:"No quedó ninguna fila.";answer={kind:"cat",v:pairs.length?String(pairs[0][0]):""};
+    pyLast=`resultado = d["${col}"].value_counts().head(${top})`;}
   else if(v==="sumar"){const agg=val("agg");
     if(agg==="contar"){recipe.push("contar_filas()");summary=`Resultado: ${rows.length} filas.`;outRows=[["cantidad",rows.length]];headers=null;answer={kind:"num",v:rows.length};pyLast="resultado = len(d)";}
     else{const col=val("acol"),vals=numv(rows.map(r=>r[col]));
@@ -437,7 +469,7 @@ function showResult(res){
     ? `<button class="btn" onclick="checkAnswer()">Comprobar mi respuesta</button>`
     : `<button class="btn" onclick="bstep='interpret';renderBuild()">Interpretar y guardar →</button>`;
   buildShell(`<div class="step-label">PASO 4 · Tu consulta y su resultado</div>
-    <p class="muted">La receta que armaste (misma lógica que en Pandalyze):</p>
+    <p class="muted">La receta que armaste:</p>
     <div class="recipe">${B.recipe}</div>
     <details class="pyc"><summary>Ver el código Python real (Pandas)</summary><pre>${esc(B.pycode)}</pre></details>
     <div class="result"><b>Resultado:</b> ${res.summary}${body}</div>
