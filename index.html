@@ -263,6 +263,8 @@ const val=id=>{const e=document.getElementById(id);return e?e.value:""};
 /* ===================== WIZARD ===================== */
 const REAL_FILES={
   valdes:"Datos reales · ArgentiNat / iNaturalist (Península Valdés, 1980-2026)",
+  "vla-julio":"Datos reales · Open-Meteo (CC BY 4.0), Villa La Angostura, julio 2026, por hora",
+  "vla-primavera":"Datos reales · Open-Meteo (CC BY 4.0), Villa La Angostura, octubre y noviembre 2026, por hora",
   biodiversidad:"Datos reales · iNaturalist / ArgentiNat (recorte del Parque Nahuel Huapi)",
   invasoras:"Datos reales · iNaturalist / ArgentiNat (Isla Victoria)"};
 function dataOrigen(D){return REAL_FILES[D.file]
@@ -3749,7 +3751,7 @@ function robHome(){
 
 /* ===================== INICIO ===================== */
 /* Datos que ya vienen con la app: explorando/#valdes abre la tabla de Península Valdés */
-const DATOS_APP={valdes:{archivo:"datos/valdes.csv",nombre:"valdes.csv"}};
+const DATOS_APP={valdes:{archivo:"datos/valdes.csv",nombre:"valdes.csv"},"vla-julio":{archivo:"datos/vla-julio.csv",nombre:"vla-julio.csv"},"vla-primavera":{archivo:"datos/vla-primavera.csv",nombre:"vla-primavera.csv"}};
 (function(){const k=location.hash.slice(1),d=DATOS_APP[k];
   if(!d){portal();return}
   app.innerHTML='<div class="card"><h2>Cargando los datos…</h2></div>';
