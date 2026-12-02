@@ -329,11 +329,18 @@ function stepFilters(){
       <p class="muted" style="font-size:.8rem;margin:4px 0 8px">columna · operador · valor</p>
       ${filterFormHTML()}
       <button class="btn ghost sm" onclick="addFilter()">+ Agregar este filtro</button></div>
-    <button class="btn" onclick="bstep='op';renderBuild()">Siguiente: ¿qué hago con esas filas? →</button>
+    <button class="btn" onclick="seguirFiltros()">Siguiente: ¿qué hago con esas filas? →</button>
     <button class="btn ghost" onclick="${PRACTICE?'practiceHome()':"bstep='q';renderBuild()"}">← ${PRACTICE?'Volver a los ejercicios':'Volver a la pregunta'}</button>`);
   wireFilter();
 }
-function addFilter(){const f=readFilter();
+/* si eligieron un filtro y no tocaron «Agregar», se agrega solo al seguir */
+let FTOCADO=false;
+function seguirFiltros(){
+  if(FTOCADO&&document.getElementById("f_v")){const f=readFilter();
+    if(f.val!==""&&f.val!=null&&!B.filters.some(x=>x.col===f.col&&x.op===f.op&&String(x.val)===String(f.val)))B.filters.push(f);}
+  FTOCADO=false;bstep='op';renderBuild();
+}
+function addFilter(){FTOCADO=false;const f=readFilter();
   if(f.val===""||f.val==null){alert("Elegí o escribí el valor del filtro.");return}
   B.filters.push(f);renderBuild();}
 function rmFilter(i){B.filters.splice(i,1);renderBuild();}
@@ -347,7 +354,10 @@ function wireFilter(){
   const upd=()=>{const c=D.cols.find(x=>x.k===cs.value);
     document.getElementById("f_op").innerHTML=(c.t==="num"?["gt","lt","ge","le","eq"]:["eq","ne"]).map(o=>`<option value="${o}">${OPS[o]}</option>`).join("");
     document.getElementById("f_val").innerHTML=c.t==="num"?`<input type="text" id="f_v" inputmode="numeric" placeholder="número">`:`<select id="f_v">${uniq(c.k).map(v=>`<option>${v}</option>`).join("")}</select>`;};
-  cs.onchange=upd;upd();
+  cs.onchange=()=>{upd();FTOCADO=true;};upd();FTOCADO=false;
+  document.getElementById("f_val").addEventListener("change",()=>FTOCADO=true);
+  document.getElementById("f_val").addEventListener("input",()=>FTOCADO=true);
+  document.getElementById("f_op").addEventListener("change",()=>FTOCADO=true);
 }
 function readFilter(){const col=val("f_col"),c=D.cols.find(x=>x.k===col);return {col,t:c.t,op:val("f_op"),val:val("f_v")};}
 function applyFilter(rows,f){const v=f.t==="num"?parseFloat(f.val):f.val;
