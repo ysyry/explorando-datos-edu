@@ -238,6 +238,7 @@ const val=id=>{const e=document.getElementById(id);return e?e.value:""};
 
 /* ===================== WIZARD ===================== */
 const REAL_FILES={
+  valdes:"Datos reales · ArgentiNat / iNaturalist (Península Valdés, 1980-2026)",
   biodiversidad:"Datos reales · iNaturalist / ArgentiNat (recorte del Parque Nahuel Huapi)",
   invasoras:"Datos reales · iNaturalist / ArgentiNat (Isla Victoria)"};
 function dataOrigen(D){return REAL_FILES[D.file]
@@ -3697,7 +3698,15 @@ function robHome(){
 }
 
 /* ===================== INICIO ===================== */
-portal();
+/* Datos que ya vienen con la app: explorando/#valdes abre la tabla de Península Valdés */
+const DATOS_APP={valdes:{archivo:"datos/valdes.csv",nombre:"valdes.csv"}};
+(function(){const k=location.hash.slice(1),d=DATOS_APP[k];
+  if(!d){portal();return}
+  app.innerHTML='<div class="card"><h2>Cargando los datos…</h2></div>';
+  fetch(d.archivo,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    const p=parseCSV(t);D={nombre:d.nombre,file:k,cols:p.cols,data:p.data};confirmTypes();
+  }).catch(()=>{alert("No pude traer los datos. ¿Hay internet?");portal()});
+})();
 </script>
 </body>
 </html>
