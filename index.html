@@ -263,9 +263,10 @@ const val=id=>{const e=document.getElementById(id);return e?e.value:""};
 /* ===================== WIZARD ===================== */
 const REAL_FILES={
   valdes:"Datos reales · ArgentiNat / iNaturalist (Península Valdés, 1980-2026)",
-  "vla-julio":"Datos reales · Open-Meteo (CC BY 4.0), Villa La Angostura, julio 2026, por hora",
-  "vla-primavera":"Datos reales · Open-Meteo (CC BY 4.0), Villa La Angostura, octubre y noviembre 2026, por hora",
-  "vla-verano":"Datos reales · Open-Meteo (CC BY 4.0), Villa La Angostura, enero y febrero 2026, por hora",
+  "vla-julio":"Datos de Open-Meteo (modelo meteorológico, CC BY 4.0) · Villa La Angostura · julio 2026, por hora",
+  "vla-primavera":"Datos de Open-Meteo (modelo meteorológico, CC BY 4.0) · Villa La Angostura · octubre y noviembre 2026, por hora",
+  "vla-verano":"Datos de Open-Meteo (modelo meteorológico, CC BY 4.0) · Villa La Angostura · enero y febrero 2026, por hora",
+  "vla-incendio":"Datos de Open-Meteo (modelo meteorológico, CC BY 4.0) · Villa La Angostura · una fila por día, al mediodía · las columnas ffmc, dmc, dc y fwi las calculó la profe con las ecuaciones del sistema canadiense (no es el índice oficial del SMN)",
   biodiversidad:"Datos reales · iNaturalist / ArgentiNat (recorte del Parque Nahuel Huapi)",
   invasoras:"Datos reales · iNaturalist / ArgentiNat (Isla Victoria)"};
 function dataOrigen(D){return REAL_FILES[D.file]
@@ -3752,7 +3753,7 @@ function robHome(){
 
 /* ===================== INICIO ===================== */
 /* Datos que ya vienen con la app: explorando/#valdes abre la tabla de Península Valdés */
-const DATOS_APP={valdes:{archivo:"datos/valdes.csv",nombre:"valdes.csv"},"vla-julio":{archivo:"datos/vla-julio.csv",nombre:"vla-julio.csv"},"vla-primavera":{archivo:"datos/vla-primavera.csv",nombre:"vla-primavera.csv"},"vla-verano":{archivo:"datos/vla-verano.csv",nombre:"vla-verano.csv"}};
+const DATOS_APP={valdes:{archivo:"datos/valdes.csv",nombre:"valdes.csv"},"vla-julio":{archivo:"datos/vla-julio.csv",nombre:"vla-julio.csv"},"vla-primavera":{archivo:"datos/vla-primavera.csv",nombre:"vla-primavera.csv"},"vla-verano":{archivo:"datos/vla-verano.csv",nombre:"vla-verano.csv"},"vla-incendio":{archivo:"datos/vla-incendio.csv",nombre:"vla-incendio.csv"}};
 (function(){const k=location.hash.slice(1),d=DATOS_APP[k];
   if(!d){portal();return}
   app.innerHTML='<div class="card"><h2>Cargando los datos…</h2></div>';
